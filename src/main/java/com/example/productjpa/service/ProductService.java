@@ -12,13 +12,13 @@ import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
 
+
 @Service
 public class ProductService {
-
     @Autowired
-   private ProductRepository productRepository;
+    private ProductRepository productRepository;
 
-    public List<Product> findAll() {
+    public List<Product> findAll(){
         return productRepository.findAll();
     }
 
@@ -28,18 +28,27 @@ public class ProductService {
             String fileName = UUID.randomUUID() + "_" + imageFile.getOriginalFilename();
 
             File saveFile = new File(uploadDir + fileName);
-            try {
+            try{
                 imageFile.transferTo(saveFile);
-            } catch (IOException e) {
+
+            } catch (IOException e){
                 throw new RuntimeException("Image upload failed", e);
+
             }
             product.setImageName(fileName);
+
         }
         productRepository.save(product);
+
     }
 
     public List<Product> findProduct(String name) {
-       List<Product> list = productRepository.findAllByNameContaining(name);
-       return list;
+        List<Product> list =  productRepository.findAllByNameContaining(name);
+        return list;
+    }
+
+
+    public Product findById(Long id) {
+        return productRepository.findById(id).orElse(null);
     }
 }
